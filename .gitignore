@@ -1,0 +1,9 @@
+# Ignore virtual environment
+.venv/
+venv/
+
+# Ignore data and model files
+keplerdata.csv
+encoder.pkl
+exoplanet_model.pkl
+scaler.pkl
