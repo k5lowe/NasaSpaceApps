@@ -14,6 +14,8 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, class
 import joblib
 
 
+
+
 #---------------------  Prepare Data  --------------------#
 
 
@@ -59,15 +61,15 @@ precision = {}
 recall = {}
 
 
-# model['logreg1'] = LogisticRegression(solver='lbfgs', max_iter=400)
+model['logreg1'] = LogisticRegression(solver='lbfgs', max_iter=400)
 model['xgboost'] = XGBClassifier()
 model['randfor1'] = RandomForestClassifier()
 model['randfor2'] = RandomForestClassifier(min_samples_split=2, max_depth=16,n_estimators=50)
 model['randfor3'] = RandomForestClassifier(min_samples_split=2, max_depth=16,n_estimators=250)
 model['randfor4'] = RandomForestClassifier(min_samples_split=2, max_depth=16,n_estimators=500)
-model['randfor5'] = RandomForestClassifier(min_samples_split=2, max_depth=20,n_estimators=500)
-model['randfor6'] = RandomForestClassifier(min_samples_split=2, max_depth=None, n_estimators=800)
-# model['dtree']   = DecisionTreeClassifier(max_depth=50)
+# model['randfor5'] = RandomForestClassifier(min_samples_split=2, max_depth=20,n_estimators=500)
+# model['randfor6'] = RandomForestClassifier(min_samples_split=2, max_depth=None, n_estimators=800)
+model['dtree']   = DecisionTreeClassifier(max_depth=50)
 
 
 for key in model.keys():
@@ -79,19 +81,25 @@ for key in model.keys():
 
     print(key, classification_report(y_val,predictions1))
 
-joblib.dump(model['randfor6'], 'exoplanet_model.pkl')  # or whichever performed best
-joblib.dump(scaler, 'scaler.pkl')
-joblib.dump(encoder, 'encoder.pkl')
+# joblib.dump(model['randfor6'], 'exoplanet_model.pkl')  # or whichever performed best
+# joblib.dump(scaler, 'scaler.pkl')
+# joblib.dump(encoder, 'encoder.pkl')
 
+ls1 = range(50,801,50)
+ls2 = []
 
 # for depth in [10, 16, 20]:
-#     for trees in [100, 300, 500]:
-#         model = RandomForestClassifier(
-#             max_depth=depth,
-#             n_estimators=trees,
-#             min_samples_split=2,
-#             random_state=42
-#         )
-#         model.fit(X_train, y_train)
-#         acc = model.score(X_val, y_val)
-#         print(f"Depth={depth}, Trees={trees}, Accuracy={acc:.4f}")
+# for trees in ls1:
+#     model = RandomForestClassifier(
+#         max_depth=16,
+#         n_estimators=trees,
+#         min_samples_split=2,
+#         random_state=42
+#     )
+#     model.fit(X_train, y_train)
+#     acc = model.score(X_val, y_val)
+#     ls2.append(acc)
+#     print(f"Depth={16}, Trees={trees}, Accuracy={acc:.4f}")
+
+# print(ls1)
+# print(ls2)

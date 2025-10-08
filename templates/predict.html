@@ -1,0 +1,28 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+<h2>Predict Exoplanet Disposition</h2>
+<form id="predictForm" action="/predict_result" method="post">
+  {% for f in features %}
+    <label>{{ f }}:</label>
+    <input type="number" step="any" name="{{ f }}" required><br><br>
+  {% endfor %}
+  <button type="button" onclick="fillRandom()">Random Inputs</button>
+  <input type="submit" value="Predict">
+</form>
+
+<script>
+function fillRandom() {
+  const ranges = {
+    koi_fpflag_nt:[0,1], koi_fpflag_ss:[0,1], koi_fpflag_co:[0,1], koi_fpflag_ec:[0,1],
+    koi_period:[0.5,500], koi_duration:[0.1,30], koi_depth:[100,5000],
+    koi_prad:[0.1,20], koi_teq:[100,3000], koi_insol:[0.1,2000],
+    koi_model_snr:[0,500], koi_steff:[3000,8000], koi_slogg:[3,5],
+    koi_srad:[0.1,10], ra:[0,360], dec:[-90,90], koi_kepmag:[8,18]
+  };
+  document.querySelectorAll("#predictForm input[type='number']").forEach(input=>{
+    const [min,max]=ranges[input.name];
+    input.value=(Math.random()*(max-min)+min).toFixed(3);
+  });
+}
+</script>
+{% endblock %} -->
